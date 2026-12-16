@@ -1,0 +1,539 @@
+.mypage {
+  min-height: calc(100vh - 70px);
+  padding: 56px 24px 80px;
+  background: #f8fafc;
+}
+
+.mypage-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.mypage-heading {
+  margin-bottom: 48px;
+}
+
+.mypage-heading h1 {
+  margin: 0 0 12px;
+  color: #0f172a;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.mypage-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 15px;
+}
+
+.mypage-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.mypage-section-heading h2 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 22px;
+}
+
+.mypage-count {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mypage-job-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.mypage-job-card {
+  padding: 26px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
+}
+
+.mypage-job-card:hover {
+  border-color: #93c5fd;
+  transform: translateY(-3px);
+}
+
+.mypage-job-link {
+  display: flex;
+  flex-direction: column;
+  min-height: 170px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.mypage-job-career {
+  align-self: flex-start;
+  margin-bottom: 16px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mypage-job-card h3 {
+  margin: 0 0 12px;
+  color: #0f172a;
+  font-size: 19px;
+}
+
+.mypage-job-company,
+.mypage-job-location {
+  margin: 0 0 8px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.mypage-job-detail {
+  margin-top: auto;
+  padding-top: 20px;
+  color: #2563eb;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mypage-empty {
+  padding: 60px 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: white;
+  text-align: center;
+}
+
+.mypage-empty p {
+  color: #64748b;
+}
+
+.mypage-empty a {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (max-width: 768px) {
+  .mypage {
+    padding: 36px 16px 60px;
+  }
+
+  .mypage-job-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mypage-heading h1 {
+    font-size: 27px;
+  }
+}
+
+/* 즐겨찾기 하트 */
+.mypage-job-card {
+  position: relative;
+}
+
+.mypage-job-favorite {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #ef4444;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    opacity 0.2s;
+}
+
+.mypage-job-favorite:hover {
+  transform: scale(1.12);
+}
+
+.mypage-job-favorite:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.mypage-job-favorite:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+.mypage-job-career {
+  margin-right: 40px;
+}
+
+/* 마이페이지 회원정보 */
+.mypage-profile {
+  margin-bottom: 48px;
+  padding: 28px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.mypage-profile-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.mypage-profile-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 26px;
+}
+
+.mypage-profile-heading h2 {
+  margin: 0 0 6px;
+  color: #0f172a;
+  font-size: 19px;
+}
+
+.mypage-profile-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.mypage-profile-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 14px;
+}
+
+.mypage-profile-info span {
+  color: #64748b;
+}
+
+.mypage-profile-info strong {
+  color: #0f172a;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.mypage-profile-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.mypage-profile-info + .mypage-profile-info {
+  margin-top: 16px;
+}
+
+/* 회원정보 수정 폼 */
+.mypage-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mypage-edit-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #475569;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.mypage-edit-form input,
+.mypage-edit-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  font: inherit;
+}
+
+.mypage-edit-form input:focus,
+.mypage-edit-form textarea:focus {
+  outline: 2px solid #93c5fd;
+  border-color: #2563eb;
+}
+
+/* 회원정보 수정 버튼 */
+.mypage-edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.mypage-edit-actions button {
+  padding: 10px 18px;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mypage-edit-actions button[type="button"]:not(:only-child) {
+  background: #ffffff;
+  color: #2563eb;
+}
+
+.mypage-edit-actions button:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.mypage-edit-actions button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* 즐겨찾기와 최근 본 채용공고 사이 간격 */
+.mypage-job-grid + .mypage-section-heading {
+  margin-top: 48px;
+}
+
+/* 이력서 관리 */
+.mypage-profile .mypage-empty .mypage-edit-actions {
+  justify-content: center;
+}
+
+.mypage-resume-form textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.mypage-resume-form input:disabled,
+.mypage-resume-form textarea:disabled {
+  background: #f8fafc;
+  cursor: wait;
+}
+
+.mypage-resume-details .mypage-profile-info {
+  align-items: flex-start;
+}
+
+.mypage-resume-details .mypage-profile-info span {
+  flex-shrink: 0;
+}
+
+.mypage-resume-details .mypage-profile-info strong {
+  min-width: 0;
+  white-space: pre-wrap;
+  text-align: right;
+  line-height: 1.6;
+}
+
+/* 이력서 수정 및 삭제 버튼 */
+.mypage-edit-actions.mypage-resume-actions button.mypage-resume-delete {
+  background: #ffffff;
+  border: 1px solid #dc2626;
+  color: #dc2626;
+}
+
+.mypage-edit-actions.mypage-resume-actions
+  button.mypage-resume-delete:hover:not(:disabled) {
+  background: #fef2f2;
+}
+
+.mypage-edit-actions.mypage-resume-actions button.mypage-resume-edit {
+  background: #2563eb;
+  border: 1px solid #2563eb;
+  color: #ffffff;
+}
+
+.mypage-resume-error {
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #dc2626;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* 이력서 성공 메시지 */
+.mypage-resume-success {
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  background: #f0fdf4;
+  color: #15803d;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* 이력서 입력 글자 수 */
+.mypage-resume-char-count {
+  align-self: flex-end;
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* 이력서 긴 문장 가독성 개선 */
+.mypage-resume-details .mypage-resume-long-text {
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mypage-resume-details .mypage-resume-long-text strong {
+  width: 100%;
+  text-align: left;
+  line-height: 1.8;
+  font-weight: 400;
+}
+
+/* 최근 본 채용공고 개별 삭제 버튼 */
+.mypage-recent-delete {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    transform 0.2s;
+}
+
+.mypage-recent-delete:hover {
+  color: #dc2626;
+  transform: scale(1.12);
+}
+
+.mypage-recent-delete:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+/* 최근 본 채용공고 전체 삭제 버튼 */
+.mypage-recent-clear {
+  margin-left: auto;
+  padding: 8px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.mypage-recent-clear:hover {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.mypage-recent-clear:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+.mypage-edit-form input:disabled {
+  background-color: #f3f4f6;
+  color: #6b7280;
+  cursor: not-allowed;
+}
+
+.mypage-social-email-notice {
+  font-size: 12px;
+  font-weight: 400;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+/* 회원정보 수정 및 회원탈퇴 버튼 */
+.mypage-edit-actions.mypage-account-actions button.mypage-account-delete {
+  background: #ffffff;
+  border: 1px solid #dc2626;
+  color: #dc2626;
+}
+
+.mypage-edit-actions.mypage-account-actions
+  button.mypage-account-delete:hover:not(:disabled) {
+  background: #fef2f2;
+}
+
+.mypage-edit-actions.mypage-account-actions button:not(.mypage-account-delete) {
+  background: #2563eb;
+  border: 1px solid #2563eb;
+  color: #ffffff;
+}
+
+.mypage-account-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.mypage-account-delete-error {
+  color: #dc2626;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* 거주 지역 및 출발지 입력 안내 */
+.mypage-field-notice {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* 긴 주소 표시 */
+.mypage-profile-info > span {
+  flex-shrink: 0;
+}
+
+.mypage-profile-info > strong {
+  min-width: 0;
+  text-align: right;
+}

@@ -1,0 +1,269 @@
+.policies-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+.policies-header {
+  margin-bottom: 36px;
+}
+
+.policies-header h1 {
+  margin: 0 0 10px;
+  color: #1e293b;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.policies-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 15px;
+}
+
+.policies-search-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 32px;
+  padding: 20px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+}
+
+.policies-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.policies-filters select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #334155;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.policies-filters select:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.policies-search-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.policies-search-actions button {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 10px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.policies-search-actions button:hover {
+  background-color: #1d4ed8;
+}
+
+.policies-search-actions button[type="button"] {
+  background-color: #f1f5f9;
+  color: #475569;
+}
+
+.policies-search-actions button[type="button"]:hover {
+  background-color: #e2e8f0;
+}
+
+.policies-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.policies-list-header h2 {
+  margin: 0;
+  color: #1e293b;
+  font-size: 22px;
+}
+
+.policies-list-header span {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.policies-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.policies-card {
+  display: block;
+  padding: 28px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.policies-card:hover {
+  border-color: #93c5fd;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.06);
+}
+
+.policies-card:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
+
+.policies-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.policies-card-tag {
+  display: inline-block;
+  padding: 6px 10px;
+  background-color: #eff6ff;
+  border-radius: 6px;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.policies-card-tag-secondary {
+  background-color: #f1f5f9;
+  color: #475569;
+}
+
+.policies-card h3 {
+  margin: 0 0 12px;
+  color: #1e293b;
+  font-size: 20px;
+}
+
+.policies-card-description {
+  margin: 0;
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.policies-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.policies-detail-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  background-color: #eff6ff;
+  border-radius: 10px;
+  color: #2563eb;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.policies-detail-button:hover {
+  background-color: #dbeafe;
+}
+
+.policies-card-period {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.policies-card-period strong {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.policies-card-period span {
+  color: #334155;
+  font-size: 14px;
+}
+
+.policies-state {
+  padding: 64px 24px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  color: #64748b;
+  text-align: center;
+}
+
+.policies-error {
+  color: #b91c1c;
+  background-color: #fef2f2;
+}
+
+@media (max-width: 600px) {
+  .policies-page {
+    padding: 24px 16px 48px;
+  }
+
+  .policies-card {
+    padding: 20px;
+  }
+
+  .policies-card h3 {
+    font-size: 18px;
+  }
+
+  .policies-card-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .policies-search-form {
+    padding: 14px;
+  }
+
+  .policies-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .policies-search-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .policies-search-actions button {
+    width: 100%;
+    padding: 12px 18px;
+  }
+
+  .policies-detail-button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
