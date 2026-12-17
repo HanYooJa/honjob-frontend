@@ -26,6 +26,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!savedToken) {
       sessionStorage.removeItem("honjobRecommendations");
       sessionStorage.removeItem("honjobRecommendationsExpanded");
+      sessionStorage.removeItem("honjobRecommendationsLimited");
       return null;
     }
 
@@ -35,6 +36,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       sessionStorage.removeItem("honjobChatMessages");
       sessionStorage.removeItem("honjobRecommendations");
       sessionStorage.removeItem("honjobRecommendationsExpanded");
+      sessionStorage.removeItem("honjobRecommendationsLimited");
       return null;
     }
 
@@ -54,6 +56,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     sessionStorage.removeItem("honjobChatMessages");
     sessionStorage.removeItem("honjobRecommendations");
     sessionStorage.removeItem("honjobRecommendationsExpanded");
+    sessionStorage.removeItem("honjobRecommendationsLimited");
     sessionStorage.setItem("accessToken", token);
     sessionStorage.setItem("email", userEmail);
 
@@ -76,6 +79,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     sessionStorage.removeItem("honjobChatMessages");
     sessionStorage.removeItem("honjobRecommendations");
     sessionStorage.removeItem("honjobRecommendationsExpanded");
+    sessionStorage.removeItem("honjobRecommendationsLimited");
 
     setAccessToken(null);
     setEmail(null);
@@ -111,6 +115,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         sessionStorage.removeItem("honjobChatMessages");
         sessionStorage.removeItem("honjobRecommendations");
         sessionStorage.removeItem("honjobRecommendationsExpanded");
+        sessionStorage.removeItem("honjobRecommendationsLimited");
 
         setAccessToken(null);
         setEmail(null);
@@ -129,6 +134,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       sessionStorage.removeItem("honjobChatMessages");
       sessionStorage.removeItem("honjobRecommendations");
       sessionStorage.removeItem("honjobRecommendationsExpanded");
+      sessionStorage.removeItem("honjobRecommendationsLimited");
 
       setAccessToken(null);
       setEmail(null);

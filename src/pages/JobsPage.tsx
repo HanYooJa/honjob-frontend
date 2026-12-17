@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useSearchParams, useNavigate } from "react-router";
 import { apiRequest } from "../api/client";
 import { useAuth } from "../context/AuthContext";
@@ -9,6 +9,7 @@ import {
   type RecommendationJob,
 } from "../api/recommendations";
 import { addSearchHistory } from "../api/searchHistory";
+import { getTransitTime } from "../api/transit";
 
 type ApiResponse<T> = {
   success: boolean;
@@ -27,6 +28,19 @@ type Job = {
   commuteTime?: number | null;
   deadline?: string | null;
 };
+
+type CommuteCandidate = Job & {
+  latitude: number;
+  longitude: number;
+};
+
+type CommuteCandidatesResponse = {
+  startLatitude: number;
+  startLongitude: number;
+  candidates: CommuteCandidate[];
+};
+
+const MAX_COMMUTE_API_CALLS = 5;
 
 type JobPageResponse = {
   content: Job[];
@@ -78,6 +92,11 @@ export default function JobsPage() {
   );
   const [recommendationsLoading, setRecommendationsLoading] = useState(false);
   const [recommendationsError, setRecommendationsError] = useState("");
+  const [recommendationsLimited, setRecommendationsLimited] = useState(
+    () =>
+      isLoggedIn &&
+      sessionStorage.getItem("honjobRecommendationsLimited") === "true",
+  );
   const [recommendationsRequested, setRecommendationsRequested] = useState(
     () =>
       isLoggedIn && sessionStorage.getItem("honjobRecommendations") !== null,
@@ -100,6 +119,14 @@ export default function JobsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [commuteNotice, setCommuteNotice] = useState("");
+
+  const commuteSearchCache = useRef<{
+    filters: SearchFilters;
+    token: string;
+    jobs: Job[];
+    limited: boolean;
+  } | null>(null);
   const [searchParams, setSearchParams] = useSearchParams();
   const keywordFromUrl = searchParams.get("keyword") ?? "";
 
@@ -169,19 +196,126 @@ export default function JobsPage() {
 
   useEffect(() => {
     const controller = new AbortController();
+    const requestToken = sessionStorage.getItem("accessToken");
+
+    function isActive() {
+      return (
+        !controller.signal.aborted &&
+        sessionStorage.getItem("accessToken") === requestToken
+      );
+    }
 
     async function loadJobs() {
       setLoading(true);
       setError("");
+      setCommuteNotice("");
 
       try {
         const params = new URLSearchParams();
 
         Object.entries(appliedFilters).forEach(([key, value]) => {
-          if (value.trim()) {
+          if (value.trim() && key !== "maxCommuteTime") {
             params.append(key, value.trim());
           }
         });
+
+        if (appliedFilters.maxCommuteTime) {
+          if (!isLoggedIn || !requestToken) {
+            commuteSearchCache.current = null;
+            throw new Error("출퇴근 시간 검색은 로그인 후 이용할 수 있습니다.");
+          }
+
+          let cached = commuteSearchCache.current;
+
+          if (
+            !cached ||
+            cached.filters !== appliedFilters ||
+            cached.token !== requestToken
+          ) {
+            const response = await apiRequest<
+              ApiResponse<CommuteCandidatesResponse>
+            >(`/jobs/commute-candidates?${params.toString()}`);
+
+            if (!isActive()) {
+              return;
+            }
+
+            const { startLatitude, startLongitude, candidates } = response.data;
+
+            const maxTime = Number(appliedFilters.maxCommuteTime);
+
+            const matchedJobs: Job[] = [];
+            const routeCache = new Map<string, number | null>();
+
+            let limited = false;
+
+            for (const candidate of candidates) {
+              if (!isActive()) {
+                return;
+              }
+
+              const routeKey = `${candidate.latitude}:${candidate.longitude}`;
+
+              if (!routeCache.has(routeKey)) {
+                if (routeCache.size >= MAX_COMMUTE_API_CALLS) {
+                  limited = true;
+                  continue;
+                }
+
+                const time = await getTransitTime(
+                  startLongitude,
+                  startLatitude,
+                  candidate.longitude,
+                  candidate.latitude,
+                  controller.signal,
+                );
+
+                if (!isActive()) {
+                  return;
+                }
+
+                routeCache.set(routeKey, time);
+              }
+
+              const commuteTime = routeCache.get(routeKey);
+
+              if (commuteTime != null && commuteTime <= maxTime) {
+                const { latitude, longitude, ...job } = candidate;
+
+                matchedJobs.push({
+                  ...job,
+                  commuteTime,
+                });
+              }
+            }
+
+            cached = {
+              filters: appliedFilters,
+              token: requestToken,
+              jobs: matchedJobs,
+              limited,
+            };
+
+            commuteSearchCache.current = cached;
+          }
+
+          if (isActive()) {
+            setJobs(cached.jobs.slice(page * pageSize, (page + 1) * pageSize));
+
+            setTotalElements(cached.jobs.length);
+            setTotalPages(Math.ceil(cached.jobs.length / pageSize));
+
+            if (cached.limited) {
+              setCommuteNotice(
+                "API 호출 제한으로 일부 채용공고의 출퇴근 시간만 계산했습니다.",
+              );
+            }
+          }
+
+          return;
+        }
+
+        commuteSearchCache.current = null;
 
         params.set("page", String(page));
         params.set("size", String(pageSize));
@@ -191,17 +325,21 @@ export default function JobsPage() {
         const response =
           await apiRequest<ApiResponse<JobPageResponse>>(endpoint);
 
-        if (!controller.signal.aborted) {
+        if (isActive()) {
           setJobs(response.data.content);
           setTotalElements(response.data.totalElements);
           setTotalPages(response.data.totalPages);
         }
       } catch (err) {
-        if (!controller.signal.aborted) {
+        if (isActive()) {
+          setJobs([]);
+          setTotalElements(0);
+          setTotalPages(0);
+
           setError(err instanceof Error ? err.message : "알 수 없는 오류");
         }
       } finally {
-        if (!controller.signal.aborted) {
+        if (isActive()) {
           setLoading(false);
         }
       }
@@ -210,7 +348,7 @@ export default function JobsPage() {
     void loadJobs();
 
     return () => controller.abort();
-  }, [appliedFilters, page, pageSize]);
+  }, [appliedFilters, page, pageSize, isLoggedIn]);
 
   useEffect(() => {
     if (!isLoggedIn) {
@@ -221,6 +359,8 @@ export default function JobsPage() {
       setRecommendations([]);
       setRecommendationsLoading(false);
       setRecommendationsError("");
+      setRecommendationsLimited(false);
+      sessionStorage.removeItem("honjobRecommendationsLimited");
       setRecommendationsRequested(false);
       setRecommendationsExpanded(false);
 
@@ -319,11 +459,13 @@ export default function JobsPage() {
 
     setRecommendationsLoading(true);
     setRecommendationsError("");
+    setRecommendationsLimited(false);
     setRecommendations([]);
     setRecommendationsRequested(false);
     updateRecommendationsExpanded(true);
 
     sessionStorage.removeItem("honjobRecommendations");
+    sessionStorage.removeItem("honjobRecommendationsLimited");
 
     try {
       const response = await getRecommendations();
@@ -334,6 +476,12 @@ export default function JobsPage() {
 
       setRecommendations(response.data.recommendations);
       setRecommendationsRequested(true);
+      setRecommendationsLimited(response.data.limited === true);
+
+      sessionStorage.setItem(
+        "honjobRecommendationsLimited",
+        String(response.data.limited === true),
+      );
 
       sessionStorage.setItem(
         "honjobRecommendations",
@@ -543,6 +691,12 @@ export default function JobsPage() {
         </p>
       )}
 
+      {commuteNotice && (
+        <p className="jobs-notice" role="status">
+          {commuteNotice}
+        </p>
+      )}
+
       {favoritesError && (
         <p className="jobs-notice" role="alert">
           {favoritesError}
@@ -571,6 +725,12 @@ export default function JobsPage() {
       {isLoggedIn && recommendationsError && (
         <p className="jobs-notice jobs-error" role="alert">
           {recommendationsError}
+        </p>
+      )}
+
+      {isLoggedIn && recommendationsLimited && !recommendationsLoading && (
+        <p className="jobs-notice" role="status">
+          API 호출 제한으로 일부 추천 후보의 출퇴근 시간만 계산했습니다.
         </p>
       )}
 
