@@ -337,6 +337,16 @@ export default function HomePage() {
         </div>
       </section>
 
+      <footer className="home-footer">
+        <nav className="home-footer-links" aria-label="서비스 약관">
+          <Link to="/terms">이용약관</Link>
+          <span aria-hidden="true">|</span>
+          <Link to="/privacy">개인정보처리방침</Link>
+        </nav>
+
+        <p>© 2026 HonJob. All rights reserved.</p>
+      </footer>
+
       <Link
         to="/ai/chat"
         className="home-ai-helper"

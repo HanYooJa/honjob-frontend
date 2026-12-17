@@ -9,6 +9,7 @@ import { useAuth } from "../context/AuthContext";
 import { isTokenExpired } from "../utils/token";
 import { Link, Navigate, useLocation, useNavigate } from "react-router";
 import "./LoginPage.css";
+import "./LegalPage.css";
 
 type SocialSignUpState = {
   registrationToken: string;
@@ -189,6 +190,14 @@ export default function SocialSignUpPage() {
               />
               <span>
                 이용약관 동의 <span className="agreement-required">(필수)</span>
+                <Link
+                  to="/terms?from=signup"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="agreement-detail-link"
+                >
+                  상세보기
+                </Link>
               </span>
             </label>
 
@@ -205,6 +214,14 @@ export default function SocialSignUpPage() {
               <span>
                 개인정보 수집 및 이용 동의{" "}
                 <span className="agreement-required">(필수)</span>
+                <Link
+                  to="/privacy?from=signup"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="agreement-detail-link"
+                >
+                  상세보기
+                </Link>
               </span>
             </label>
 

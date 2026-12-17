@@ -5,6 +5,7 @@ import { Link, Navigate, useNavigate } from "react-router";
 import { validatePassword } from "../utils/password";
 import PasswordToggle from "../components/PasswordToggle";
 import "./LoginPage.css";
+import "./LegalPage.css";
 
 export default function SignUpPage() {
   const [email, setEmail] = useState("");
@@ -296,6 +297,14 @@ export default function SignUpPage() {
               />
               <span>
                 이용약관 동의 <span className="agreement-required">(필수)</span>
+                <Link
+                  to="/terms?from=signup"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="agreement-detail-link"
+                >
+                  상세보기
+                </Link>
               </span>
             </label>
 
@@ -312,6 +321,14 @@ export default function SignUpPage() {
               <span>
                 개인정보 수집 및 이용 동의{" "}
                 <span className="agreement-required">(필수)</span>
+                <Link
+                  to="/privacy?from=signup"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="agreement-detail-link"
+                >
+                  상세보기
+                </Link>
               </span>
             </label>
 

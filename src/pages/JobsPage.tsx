@@ -347,7 +347,7 @@ export default function JobsPage() {
       setRecommendationsError(
         error instanceof Error
           ? error.message
-          : "AI 맞춤 추천 중 오류가 발생했습니다.",
+          : "맞춤 채용공고 추천 중 오류가 발생했습니다.",
       );
     } finally {
       if (sessionStorage.getItem("accessToken") === requestToken) {
@@ -551,7 +551,7 @@ export default function JobsPage() {
 
       <section className="jobs-recommendation">
         <div className="jobs-recommendation-content">
-          <h2>✨ AI 맞춤 채용공고 추천</h2>
+          <h2>✨ 맞춤 채용공고 추천</h2>
           <p>
             희망 직무, 보유 자격증, 출퇴근 희망 시간, 검색 기록과 관심
             채용공고를 분석하여 나에게 맞는 채용공고를 추천해 드립니다.
@@ -564,7 +564,7 @@ export default function JobsPage() {
           onClick={() => void handleRecommendations()}
           disabled={recommendationsLoading}
         >
-          {recommendationsLoading ? "AI 분석 중..." : "AI 맞춤 추천 받기"}
+          {recommendationsLoading ? "추천 공고 분석 중..." : "맞춤 추천 받기"}
         </button>
       </section>
 
@@ -578,7 +578,7 @@ export default function JobsPage() {
         <div className="jobs-recommendation-summary">
           <p className="jobs-notice" role="status">
             {recommendations.length > 0
-              ? `AI 맞춤 채용공고 ${recommendations.length}건을 추천받았습니다.`
+              ? `나에게 맞는 채용공고 ${recommendations.length}건을 찾았습니다.`
               : "현재 분석한 후보 중 추천 조건에 맞는 채용공고가 없습니다."}
           </p>
 
@@ -658,7 +658,9 @@ export default function JobsPage() {
                 className="jobs-card-link"
               >
                 <div className="jobs-card-content">
-                  <span className="jobs-recommendation-badge">✨ AI 추천</span>
+                  <span className="jobs-recommendation-badge">
+                    ✨ 맞춤 추천
+                  </span>
 
                   <h3>{job.title || "제목 없음"}</h3>
 
@@ -692,7 +694,7 @@ export default function JobsPage() {
                   </div>
 
                   <div className="jobs-recommendation-reason">
-                    <strong>✨ AI 추천 이유</strong>
+                    <strong>✨ 추천 이유</strong>
                     <p>{job.reason}</p>
                   </div>
                 </div>
